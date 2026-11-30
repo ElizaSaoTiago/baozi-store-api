@@ -52,6 +52,3 @@ Importe `docs/postman/Baozi Store API.postman_collection.json` pela interface do
 
 Com a aplicação iniciada, use `http://localhost:8080`. Como o H2 é em memória, reinicie a sequência pelos três cadastros sempre que reiniciar a API. A coleção de trabalho do Postman e seus metadados locais não são necessários para compilar o projeto e ficam excluídos do Git.
 
-## Repositório
-
-Este projeto está publicado em um repositório privado: https://github.com/ElizaSaoTiago/baozi-store-api
