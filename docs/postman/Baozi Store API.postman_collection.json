@@ -1,0 +1,517 @@
+{
+  "info": {
+    "_postman_id": "aeb346f2-b877-4c37-a861-2a19cedb5214",
+    "name": "Baozi Store API",
+    "description": "Testes CRUD da Baozi Store. Execute as pastas em ordem, de cima para baixo. IDs são preenchidos automaticamente após os POSTs.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:8080",
+      "type": "string"
+    },
+    {
+      "key": "clienteId",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "produtoId",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "pedidoId",
+      "value": "",
+      "type": "string"
+    }
+  ],
+  "item": [
+    {
+      "name": "01 - Criar registros",
+      "item": [
+        {
+          "name": "Criar cliente",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/clientes",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nome\": \"Eliza São Tiago5214835\",\n  \"clienteDesde\": \"2026-11-09\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status HTTP 201\", function () { pm.response.to.have.status(201); });",
+                  "const cliente = pm.response.json();",
+                  "pm.test(\"Nome e data do estudo de caso\", function () { pm.expect(cliente.nome).to.eql(\"Eliza São Tiago5214835\"); pm.expect(cliente.clienteDesde).to.eql(\"2026-11-09\"); });",
+                  "pm.collectionVariables.set(\"clienteId\", cliente.id);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Criar produto",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/produtos",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nome\": \"Baozi Tradicional\",\n  \"preco\": 8.5,\n  \"estoque\": true\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status HTTP 201\", function () { pm.response.to.have.status(201); });",
+                  "const produto = pm.response.json();",
+                  "pm.test(\"Dados do produto do estudo de caso\", function () { pm.expect(produto.nome).to.eql(\"Baozi Tradicional\"); pm.expect(Number(produto.preco)).to.eql(8.5); pm.expect(produto.estoque).to.eql(true); });",
+                  "pm.collectionVariables.set(\"produtoId\", produto.id);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Criar pedido - 4 unidades",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/pedidos",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"clienteId\": {{clienteId}},\n  \"produtoId\": {{produtoId}},\n  \"quantidade\": 4\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status HTTP 201\", function () { pm.response.to.have.status(201); });",
+                  "const pedido = pm.response.json();",
+                  "pm.test(\"Pedido relaciona o cliente, o produto e 4 unidades\", function () { pm.expect(pedido.clienteId).to.eql(Number(pm.collectionVariables.get(\"clienteId\"))); pm.expect(pedido.produtoId).to.eql(Number(pm.collectionVariables.get(\"produtoId\"))); pm.expect(pedido.quantidade).to.eql(4); });",
+                  "pm.collectionVariables.set(\"pedidoId\", pedido.id);"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "02 - Listar todos",
+      "item": [
+        {
+          "name": "Listar clientes",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/clientes"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status HTTP 200\", function () { pm.response.to.have.status(200); });",
+                  "const clientes = pm.response.json();",
+                  "pm.test(\"A lista contém o cliente do estudo de caso\", function () { pm.expect(clientes.map(c => c.nome)).to.include(\"Eliza São Tiago5214835\"); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Listar produtos",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/produtos"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status HTTP 200\", function () { pm.response.to.have.status(200); });",
+                  "const produtos = pm.response.json();",
+                  "pm.test(\"A lista contém Baozi Tradicional\", function () { pm.expect(produtos.map(p => p.nome)).to.include(\"Baozi Tradicional\"); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Listar pedidos",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/pedidos"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status HTTP 200\", function () { pm.response.to.have.status(200); });",
+                  "const pedidos = pm.response.json();",
+                  "pm.test(\"A lista contém o pedido de 4 unidades\", function () { pm.expect(pedidos.some(p => p.quantidade === 4)).to.eql(true); });"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "03 - Consultar por ID",
+      "item": [
+        {
+          "name": "Consultar cliente por ID",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/clientes/{{clienteId}}"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status HTTP 200\", function () { pm.response.to.have.status(200); });",
+                  "pm.test(\"Retorna o cliente e a data informados\", function () { const c = pm.response.json(); pm.expect(c.nome).to.eql(\"Eliza São Tiago5214835\"); pm.expect(c.clienteDesde).to.eql(\"2026-11-09\"); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Consultar produto por ID",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/produtos/{{produtoId}}"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status HTTP 200\", function () { pm.response.to.have.status(200); });",
+                  "pm.test(\"Retorna o produto e o preço informados\", function () { const p = pm.response.json(); pm.expect(p.nome).to.eql(\"Baozi Tradicional\"); pm.expect(Number(p.preco)).to.eql(8.5); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Consultar pedido por ID",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/pedidos/{{pedidoId}}"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status HTTP 200\", function () { pm.response.to.have.status(200); });",
+                  "pm.test(\"Retorna os IDs relacionados e 4 unidades\", function () { const p = pm.response.json(); pm.expect(p.clienteId).to.eql(Number(pm.collectionVariables.get(\"clienteId\"))); pm.expect(p.produtoId).to.eql(Number(pm.collectionVariables.get(\"produtoId\"))); pm.expect(p.quantidade).to.eql(4); });"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "04 - Atualizar (PUT opcional)",
+      "item": [
+        {
+          "name": "Atualizar cliente (PUT opcional)",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/clientes/{{clienteId}}",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nome\": \"Eliza São Tiago5214835\",\n  \"clienteDesde\": \"2026-11-09\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status HTTP 200\", function () { pm.response.to.have.status(200); });",
+                  "pm.test(\"Cliente permanece com os dados do caso\", function () { const c = pm.response.json(); pm.expect(c.nome).to.eql(\"Eliza São Tiago5214835\"); pm.expect(c.clienteDesde).to.eql(\"2026-11-09\"); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Atualizar produto (PUT opcional)",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/produtos/{{produtoId}}",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nome\": \"Baozi Tradicional\",\n  \"preco\": 8.5,\n  \"estoque\": true\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status HTTP 200\", function () { pm.response.to.have.status(200); });",
+                  "pm.test(\"Produto permanece com os dados do caso\", function () { const p = pm.response.json(); pm.expect(p.nome).to.eql(\"Baozi Tradicional\"); pm.expect(Number(p.preco)).to.eql(8.5); pm.expect(p.estoque).to.eql(true); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Atualizar pedido (PUT opcional)",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/pedidos/{{pedidoId}}",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"clienteId\": {{clienteId}},\n  \"produtoId\": {{produtoId}},\n  \"quantidade\": 4\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status HTTP 200\", function () { pm.response.to.have.status(200); });",
+                  "pm.test(\"Pedido permanece com 4 unidades\", function () { pm.expect(pm.response.json().quantidade).to.eql(4); });"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "05 - Excluir registros",
+      "description": "A ordem remove primeiro o pedido para preservar os relacionamentos do banco.",
+      "item": [
+        {
+          "name": "Excluir pedido",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/pedidos/{{pedidoId}}"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status HTTP 204\", function () { pm.response.to.have.status(204); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Excluir produto",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/produtos/{{produtoId}}"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status HTTP 204\", function () { pm.response.to.have.status(204); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Excluir cliente",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/clientes/{{clienteId}}"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status HTTP 204\", function () { pm.response.to.have.status(204); });"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
