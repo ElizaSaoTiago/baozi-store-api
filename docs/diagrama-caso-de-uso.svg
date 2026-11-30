@@ -1,0 +1,97 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1760" viewBox="0 0 1600 1760" role="img" aria-labelledby="title desc">
+  <title id="title">Diagrama de caso de uso UML — API REST Baozi Store</title>
+  <desc id="desc">Ator Usuário da API associado diretamente a quinze casos de uso distribuídos em três grupos: Cliente, Produto e Pedido.</desc>
+  <defs>
+    <style>
+      .sys { fill: #fff; stroke: #111; stroke-width: 2.2; }
+      .actor-line { fill: none; stroke: #111; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+      .assoc { fill: none; stroke: #111; stroke-width: 1.35; stroke-linecap: round; }
+      .usecase { fill: #fff; stroke: #111; stroke-width: 1.65; }
+      .heading { font-family: Arial, Helvetica, sans-serif; font-size: 30px; font-weight: 700; fill: #111; }
+      .group { font-family: Arial, Helvetica, sans-serif; font-size: 21px; font-weight: 700; letter-spacing: .4px; fill: #222; }
+      .action { font-family: Arial, Helvetica, sans-serif; font-size: 19px; fill: #111; text-anchor: middle; dominant-baseline: middle; }
+      .actor-label { font-family: Arial, Helvetica, sans-serif; font-size: 19px; font-weight: 600; fill: #111; text-anchor: middle; }
+    </style>
+  </defs>
+
+  <!-- White page background for reliable display in Word/PDF -->
+  <rect x="0" y="0" width="1600" height="1760" fill="#fff" />
+
+  <!-- System boundary -->
+  <rect class="sys" x="330" y="42" width="1218" height="1668" rx="12" />
+  <text class="heading" x="939" y="94" text-anchor="middle">API REST</text>
+
+  <!-- Actor: associations connect directly to each action use case. -->
+  <g class="actor-line">
+    <circle cx="150" cy="830" r="27" />
+    <path d="M150 857 L150 958 M103 890 L174 890 M150 958 L108 1025 M150 958 L192 1025" />
+  </g>
+  <text class="actor-label" x="150" y="1063">Usuário da API</text>
+
+  <!-- Associations (drawn behind the use cases) -->
+  <g class="assoc">
+    <!-- Cliente -->
+    <path d="M185 890 L760 218" />
+    <path d="M185 890 L760 298" />
+    <path d="M185 890 L760 378" />
+    <path d="M185 890 L760 458" />
+    <path d="M185 890 L760 538" />
+    <!-- Produto -->
+    <path d="M185 890 L760 708" />
+    <path d="M185 890 L760 788" />
+    <path d="M185 890 L760 868" />
+    <path d="M185 890 L760 948" />
+    <path d="M185 890 L760 1028" />
+    <!-- Pedido -->
+    <path d="M185 890 L760 1198" />
+    <path d="M185 890 L760 1278" />
+    <path d="M185 890 L760 1358" />
+    <path d="M185 890 L760 1438" />
+    <path d="M185 890 L760 1518" />
+  </g>
+
+  <!-- Cliente block -->
+  <text class="group" x="1050" y="151" text-anchor="middle">CLIENTE</text>
+  <g>
+    <ellipse class="usecase" cx="1050" cy="218" rx="290" ry="27" />
+    <text class="action" x="1050" y="218">Cadastrar Cliente</text>
+    <ellipse class="usecase" cx="1050" cy="298" rx="290" ry="27" />
+    <text class="action" x="1050" y="298">Listar Clientes</text>
+    <ellipse class="usecase" cx="1050" cy="378" rx="290" ry="27" />
+    <text class="action" x="1050" y="378">Consultar Cliente por ID</text>
+    <ellipse class="usecase" cx="1050" cy="458" rx="290" ry="27" />
+    <text class="action" x="1050" y="458">Atualizar Cliente</text>
+    <ellipse class="usecase" cx="1050" cy="538" rx="290" ry="27" />
+    <text class="action" x="1050" y="538">Excluir Cliente</text>
+  </g>
+
+  <!-- Produto block -->
+  <text class="group" x="1050" y="641" text-anchor="middle">PRODUTO</text>
+  <g>
+    <ellipse class="usecase" cx="1050" cy="708" rx="290" ry="27" />
+    <text class="action" x="1050" y="708">Cadastrar Produto</text>
+    <ellipse class="usecase" cx="1050" cy="788" rx="290" ry="27" />
+    <text class="action" x="1050" y="788">Listar Produtos</text>
+    <ellipse class="usecase" cx="1050" cy="868" rx="290" ry="27" />
+    <text class="action" x="1050" y="868">Consultar Produto por ID</text>
+    <ellipse class="usecase" cx="1050" cy="948" rx="290" ry="27" />
+    <text class="action" x="1050" y="948">Atualizar Produto</text>
+    <ellipse class="usecase" cx="1050" cy="1028" rx="290" ry="27" />
+    <text class="action" x="1050" y="1028">Excluir Produto</text>
+  </g>
+
+  <!-- Pedido block -->
+  <text class="group" x="1050" y="1131" text-anchor="middle">PEDIDO</text>
+  <g>
+    <ellipse class="usecase" cx="1050" cy="1198" rx="290" ry="27" />
+    <text class="action" x="1050" y="1198">Cadastrar Pedido</text>
+    <ellipse class="usecase" cx="1050" cy="1278" rx="290" ry="27" />
+    <text class="action" x="1050" y="1278">Listar Pedidos</text>
+    <ellipse class="usecase" cx="1050" cy="1358" rx="290" ry="27" />
+    <text class="action" x="1050" y="1358">Consultar Pedido por ID</text>
+    <ellipse class="usecase" cx="1050" cy="1438" rx="290" ry="27" />
+    <text class="action" x="1050" y="1438">Atualizar Pedido</text>
+    <ellipse class="usecase" cx="1050" cy="1518" rx="290" ry="27" />
+    <text class="action" x="1050" y="1518">Excluir Pedido</text>
+  </g>
+</svg>
